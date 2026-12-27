@@ -1,4 +1,5 @@
-﻿<html>
+﻿<!DOCTYPE html>
+<html lang="de">
   <head>
 	<meta http-equiv="content-type" content="text/html; charset=utf-8">
 	<meta name="date" content="2013-11-23"><title>Sonne und Temperatur in Hofkoh</title>
@@ -9,7 +10,6 @@
 	<script type="text/javascript" src="data.js"></script> <!-- Kerndaten der letzten Stunde, schon als Daten -->
 	<script type="text/javascript" src="jquery-3.5.1.min.js"></script><!-- jquery um Datei vom Server laden zu können-->
 	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-	<script type="text/javascript" src="tempdata.js"></script><!-- nur vorübergehend!-->	
 	<script type="text/javascript" src="dynamic.js"></script><!-- Visualisierung der Messdaten, Aktualisierung -->	
   </head>
 
@@ -42,8 +42,10 @@
 <p style="text-align:center;">
 <span style="text-align:center; margin:10px; padding:10px; font-size: large; background:lightblue;"><a href="history.html">Historische Messwerte</a></span></p>
 
-<p>heute:<pre style="margin:10px;"><span id="heute">date time measured temperature</span></pre></p>
-<p>gestern:<pre style="margin:10px;"><span id="gestern">date time measured temperature</span></pre></p>
+<p>heute:</p>
+<pre style="margin:10px;"><span id="heute">date time measured temperature</span></pre>
+<p>gestern:</p>
+<pre style="margin:10px;"><span id="gestern">date time measured temperature</span></pre>
 
 <p style="margin: 0pt; padding: 0pt;">
 <img src="http://www.saiht.de/counter/basis-cgi/c.php?n=count" alt="1000" align="right" height="14" width="70">

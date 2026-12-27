@@ -1,5 +1,17 @@
-#!/bin/bash 
-if [ -f /tmp/owdata/$1 ]
-then
- 	  wput -u /tmp/owdata/$1 ftp://ftpuser0815:Macht42Sinn@hofkoh.de/data/$1
+#!/bin/sh
+# Configure credentials via environment variables (do not hardcode them here):
+#   export FTP_USER="your_ftp_user"
+#   export FTP_PASS="your_ftp_password"
+#   export FTP_HOST="hofkoh.de"
+#   export FTP_DIR="data"
+if [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then
+    echo "Error: FTP_USER and FTP_PASS must be set." >&2
+    exit 1
+fi
+
+FTP_HOST="${FTP_HOST:-hofkoh.de}"
+FTP_DIR="${FTP_DIR:-data}"
+
+if [ -n "$1" ] && [ -f "/tmp/owdata/$1" ]; then
+    wput -u "/tmp/owdata/$1" "ftp://${FTP_USER}:${FTP_PASS}@${FTP_HOST}/${FTP_DIR}/$1"
 fi

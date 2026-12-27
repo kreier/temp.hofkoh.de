@@ -30,7 +30,7 @@ Additionally two files to be updated.
 
 On the website the data is stored in YYYYMMDD.log files in the /data folder. In the root folder there are these files:
 - index.html
-- data.js with variables uptime_now, tempe and wlan
+- data.js with variables uptime_now, temperatur and wlan
 - dynamic.js (updated 2020)
 - history.html
 - history.js

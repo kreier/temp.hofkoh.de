@@ -1,102 +1,83 @@
 google.charts.load('current', {'packages':['corechart']});
 google.charts.setOnLoadCallback(drawChart);
 
-function drawChart() {
-  // Daten aus der data.js einfügen
-	document.getElementById("tempea").firstChild.nodeValue = temperatur.slice(0,14);
-	document.getElementById("tempeb").firstChild.nodeValue = temperatur.slice(15);
-	document.getElementById("uptime").firstChild.nodeValue = uptime_now;
-	document.getElementById("wlan").firstChild.nodeValue = wlan;	
-	
-  // Datenarray data erstellen und mit Daten füllen
-	var data = new google.visualization.DataTable();
-	data.addColumn('string','Uhrzeit');
-	data.addColumn('number', 'heute');
-	data.addColumn('number', 'gestern');
-	data.addRows(144);
-
-  // heute laden
-		  
-	var jetzt = new Date(); 
-	var dh = String(jetzt.getFullYear()); 
-	if (parseInt(jetzt.getMonth()+1,10) < 10) {
-		dh = dh + "0" + String(jetzt.getMonth()+1) 
-	} else {
-		dh = dh + String(jetzt.getMonth()+1) 
-	}
-	if (parseInt(jetzt.getDate(),10) < 10) {
-		dh = dh + "0" + String(jetzt.getDate());
-	} else {
-		dh = dh + String(jetzt.getDate());
-	}		
-	var datei = "data/" + dh + ".log"; //Dateiname ist YYYYMMDD.log
-	$('#heute').load(datei); // pre mit Messdaten von heute füllen
-	
-	// fill data with values
-	var hdata = $.ajax({
-		url: datei,
-		async: false
-	}).responseText;
-	
-	var h2data = hdata.replace(/\n/g, " ");
-	var harray = h2data.split(" ");
-	var messende = (harray.length + 1) / 3 - 3 //- 6
-	for (var i = 0; i < messende ; ++i)
-		data.setValue(i, 1, parseFloat(harray[i * 3 + 6])); // Temperatur heute
-	
-		
-  // Datum auf gestern setzen
-				
-	jetzt.setDate(jetzt.getDate() - 1);
-	var dh = String(jetzt.getFullYear()); 
-	if (parseInt(jetzt.getMonth()+1,10) < 10) {
-		dh = dh + "0" + String(jetzt.getMonth()+1) 
-	} else {
-		dh = dh + String(jetzt.getMonth()+1) 
-	}
-	if (parseInt(jetzt.getDate(),10) < 10) {
-		dh = dh + "0" + String(jetzt.getDate());
-	} else {
-		dh = dh + String(jetzt.getDate());
-	}		
-	datei = "data/" + dh + ".log"; // jetzt entspricht Dateinamen gestern
-	$('#gestern').load(datei); // pre mit Messdaten von gestern füllen
-	
-	// fill data with values
-	var gdata = $.ajax({
-		url: datei,
-		success: function ( gdata ) {
-		},
-		async: false
-	}).responseText;
-		    var g2data = gdata.replace(/\n/g, " ");
-	
-		    var garray = g2data.split(" ");	
-		    for (var i = 0; i < 144 ; ++i) {
-				data.setValue(i, 0, String(garray[i * 3 + 5])); // Uhrzeit
-				data.setValue(i, 2, parseFloat(garray[i * 3 + 6])); // Temperatur gestern	
-			}			
-
-
-  var options = {
-    title: 'Temperaturverlauf in Hofkoh',
-    hAxis: {title: 'Uhrzeit',  titleTextStyle: {color: '#333'}},
-    vAxis: {title: 'Temperature in Celsius'}
-  };
-
-  var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
-  chart.draw(data, options);
+function formatDate(date) {
+	var year = String(date.getFullYear());
+	var month = String(date.getMonth() + 1).padStart(2, '0');
+	var day = String(date.getDate()).padStart(2, '0');
+	return year + month + day;
 }
 
-/*
+function parseLog(text) {
+	var entries = [];
+	var lines = text.trim().split(/\r?\n/);
+	for (var i = 1; i < lines.length; i++) {
+		var parts = lines[i].trim().split(/\s+/);
+		if (parts.length >= 3) {
+			var temp = parseFloat(parts[2]);
+			if (!isNaN(temp)) {
+				entries.push({ time: parts[1], temp: temp });
+			}
+		}
+	}
+	return entries;
+}
 
-  var data = google.visualization.arrayToDataTable([
-    ['Year', 'Sales', 'Expenses'],
-    ['2013',  1000,      400],
-    ['2014',  1170,      460],
-    ['2015',  660,       1120],
-    ['2016',  1030,      540]
-  ]);
+function fetchLog(dateStr) {
+	return $.ajax({ url: 'data/' + dateStr + '.log', dataType: 'text' })
+		.then(function(text) { return text; }, function() { return ''; });
+}
 
+function drawChart() {
+	// Daten aus der data.js einfügen
+	document.getElementById('tempea').textContent = temperatur.slice(0, 14);
+	document.getElementById('tempeb').textContent = temperatur.slice(15);
+	document.getElementById('uptime').textContent = uptime_now;
+	document.getElementById('wlan').textContent = wlan;
 
-*/
+	var heuteDate = new Date();
+	var gesternDate = new Date(heuteDate.getTime());
+	gesternDate.setDate(gesternDate.getDate() - 1);
+
+	var heuteStr = formatDate(heuteDate);
+	var gesternStr = formatDate(gesternDate);
+
+	$.when(fetchLog(heuteStr), fetchLog(gesternStr)).done(function(hText, gText) {
+		$('#heute').text(hText || 'Keine Daten für ' + heuteStr);
+		$('#gestern').text(gText || 'Keine Daten für ' + gesternStr);
+
+		var hEntries = hText ? parseLog(hText) : [];
+		var gEntries = gText ? parseLog(gText) : [];
+		var rowCount = Math.max(hEntries.length, gEntries.length);
+
+		if (rowCount === 0) {
+			return;
+		}
+
+		var data = new google.visualization.DataTable();
+		data.addColumn('string', 'Uhrzeit');
+		data.addColumn('number', 'heute');
+		data.addColumn('number', 'gestern');
+		data.addRows(rowCount);
+
+		for (var i = 0; i < rowCount; i++) {
+			var timeLabel = (gEntries[i] && gEntries[i].time) || (hEntries[i] && hEntries[i].time) || '';
+			data.setValue(i, 0, timeLabel);
+			if (hEntries[i]) {
+				data.setValue(i, 1, hEntries[i].temp);
+			}
+			if (gEntries[i]) {
+				data.setValue(i, 2, gEntries[i].temp);
+			}
+		}
+
+		var options = {
+			title: 'Temperaturverlauf in Hofkoh',
+			hAxis: { title: 'Uhrzeit', titleTextStyle: { color: '#333' } },
+			vAxis: { title: 'Temperature in Celsius' }
+		};
+
+		var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
+		chart.draw(data, options);
+	});
+}
