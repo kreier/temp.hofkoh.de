@@ -23,6 +23,10 @@ function fetchClassicLog(dateStr) {
 		.then(function(text) { return text; }, function() { return ''; });
 }
 
+function t(key) {
+	return window.i18n ? window.i18n.t(key) : key;
+}
+
 function drawClassicChart() {
 	if (typeof uptime_now !== 'undefined') {
 		document.getElementById('uptime').textContent = uptime_now;
@@ -56,7 +60,7 @@ function drawClassicChart() {
 		}
 
 		var data = new google.visualization.DataTable();
-		data.addColumn('string', 'Uhrzeit');
+		data.addColumn('string', t('axis_time'));
 		data.addColumn('number', '28.07.2016');
 		data.addColumn('number', '27.07.2016');
 		data.addRows(rowCount);
@@ -69,12 +73,16 @@ function drawClassicChart() {
 		}
 
 		var options = {
-			title: 'Temperaturverlauf in Hofkoh (Classic 2013 UI)',
-			hAxis: { title: 'Uhrzeit', titleTextStyle: { color: '#333' } },
-			vAxis: { title: 'Temperature in Celsius' }
+			title: t('cls_chart_title'),
+			hAxis: { title: t('axis_time'), titleTextStyle: { color: '#333' } },
+			vAxis: { title: t('axis_temp') }
 		};
 
 		var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
 		chart.draw(data, options);
 	});
+}
+
+if (window.i18n) {
+	window.i18n.onChange(drawClassicChart);
 }

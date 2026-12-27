@@ -3,9 +3,10 @@
   <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Hardware &amp; Dokumentation – temp.hofkoh.de</title>
+	<title data-i18n="doc_title">Hardware &amp; Dokumentation – temp.hofkoh.de</title>
 
 	<link rel="stylesheet" type="text/css" href="server/style.css">
+	<script type="text/javascript" src="server/i18n.js"></script>
   </head>
 
 <body>
@@ -13,48 +14,56 @@
 <header id="Kopf">
   <div class="header-inner">
     <div>
-      <span class="site-title">Hardware &amp; Dokumentation</span><br>
-      <span class="site-subtitle">temp.hofkoh.de – Aufbau, Sensoren und Software (2013–2026)</span>
+      <span class="site-title" data-i18n="doc_header">Hardware &amp; Dokumentation</span><br>
+      <span class="site-subtitle" data-i18n="doc_subtitle">temp.hofkoh.de – Aufbau, Sensoren und Software (2013–2026)</span>
     </div>
   </div>
 </header>
 
 <nav class="topnav">
-  <a href="index.html">Overview</a>
-  <a href="history.html">Day Explorer</a>
-  <a href="analysis.html">Analysis</a>
-  <a href="classic/">Classic 2013 UI</a>
-  <a href="docs.html" class="active">Hardware &amp; Docs</a>
+  <div class="topnav-inner">
+    <div class="topnav-links">
+      <a href="index.html" data-i18n="nav_overview">Überblick</a>
+      <a href="history.html" data-i18n="nav_explorer">Tagesansicht</a>
+      <a href="analysis.html" data-i18n="nav_analysis">Analyse</a>
+      <a href="classic/" data-i18n="nav_classic">Klassik 2013</a>
+      <a href="docs.html" class="active" data-i18n="nav_docs">Hardware &amp; Doku</a>
+    </div>
+    <div class="lang-switch" aria-label="Sprache / Language">
+      <button type="button" class="lang-btn active" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
 </nav>
 
 <main class="container">
   <section class="panel">
     <div class="panel-header">
-      <h2>2013 – 2016: Station in Hofkoh (Niedersachsen)</h2>
-      <a class="btn" href="documentation/info.pdf">info.pdf öffnen</a>
+      <h2 data-i18n="doc_s1_title">2013 – 2016: Station in Hofkoh (Niedersachsen)</h2>
+      <a class="btn" href="documentation/info.pdf" data-i18n="doc_s1_btn">info.pdf öffnen</a>
     </div>
-    <p>Die Messstation lief von 2013 bis 2016 in Hofkoh und veröffentlichte alle 10 Minuten die Außentemperatur ins Web. Aus den archivierten Logs stehen 592 gültige Tage (83.746 Messwerte) vom 12.12.2014 bis 28.07.2016 direkt in der Weboberfläche bereit.</p>
+    <p data-i18n="doc_s1_p1">Die Messstation lief von 2013 bis 2016 in Hofkoh und veröffentlichte alle 10 Minuten die Außentemperatur ins Web. Aus den archivierten Logs stehen 592 gültige Tage (83.746 Messwerte) vom 12.12.2014 bis 28.07.2016 direkt in der Weboberfläche bereit.</p>
     <img class="docs-img" src="documentation/screenshot2014.jpg" alt="Screenshot der Messdaten-Website aus 2014">
-    <p class="hint">Eine detaillierte Beschreibung der OpenWRT-Skripte befindet sich im Ordner <a href="https://github.com/kreier/temp.hofkoh.de/tree/main/software">software/</a> auf GitHub. Das ursprüngliche Website-Archiv liegt unter <a href="server2013/">server2013/</a>.</p>
+    <p class="hint" data-i18n-html="doc_s1_hint">Eine detaillierte Beschreibung der OpenWRT-Skripte befindet sich im Ordner <a href="https://github.com/kreier/temp.hofkoh.de/tree/main/software">software/</a> auf GitHub. Das ursprüngliche Website-Archiv liegt unter <a href="server2013/">server2013/</a>.</p>
   </section>
 
   <section class="panel">
-    <h2>Hardware 2013 vs. 2020</h2>
+    <h2 data-i18n="doc_s2_title">Hardware 2013 vs. 2020</h2>
     <div class="data-table-wrap">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Merkmal</th>
+            <th data-i18n="doc_th_feat">Merkmal</th>
             <th>TP-Link TL-WR703N (2013)</th>
             <th>ESP8266 NodeMCU (2020)</th>
           </tr>
         </thead>
         <tbody>
           <tr><td>Sensor</td><td>DS18S20 + DS9490R USB (1-Wire)</td><td>LM35DZ/NOPB (analog)</td></tr>
-          <tr><td>Kosten (ca.)</td><td>53,39 €</td><td>3,77 € (93 % günstiger)</td></tr>
+          <tr><td data-i18n="doc_row_cost">Kosten (ca.)</td><td>53,39 €</td><td data-i18n="doc_row_cost_2020">3,77 € (93 % günstiger)</td></tr>
           <tr><td>CPU</td><td>Atheros AR9331</td><td>Tensilica L106</td></tr>
-          <tr><td>Architektur</td><td>MIPS 24Kc</td><td>Xtensa</td></tr>
-          <tr><td>Taktfrequenz</td><td>400 MHz</td><td>160 MHz</td></tr>
+          <tr><td data-i18n="doc_row_arch">Architektur</td><td>MIPS 24Kc</td><td>Xtensa</td></tr>
+          <tr><td data-i18n="doc_row_clk">Taktfrequenz</td><td>400 MHz</td><td>160 MHz</td></tr>
           <tr><td>RAM</td><td>32 MB</td><td>160 KB</td></tr>
           <tr><td>Flash</td><td>4 MB</td><td>4 MB</td></tr>
           <tr><td>WLAN</td><td>802.11 b/g/n</td><td>802.11 b/g/n</td></tr>
@@ -62,12 +71,12 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:14px;">2020 wurde das Projekt für Ho Chi Minh City mit einem ESP8266 und LM35 neu aufgebaut:</p>
+    <p style="margin-top:14px;" data-i18n="doc_s2_p1">2020 wurde das Projekt für Ho Chi Minh City mit einem ESP8266 und LM35 neu aufgebaut:</p>
     <img class="docs-img" src="documentation/2020_esp8266.jpg" alt="ESP8266 mit LM35 Temperatursensor">
   </section>
 
   <section class="panel">
-    <h2>Originale Firmware-Links (2015, EOL)</h2>
+    <h2 data-i18n="doc_s3_title">Originale Firmware-Links (2015, EOL)</h2>
     <ul>
       <li><a href="https://www.tp-link.com/us/support/download/tl-wr702n/#Firmware">TP-Link Support (TL-WR702N Firmware)</a></li>
       <li><a href="https://openwrt.org/toh/tp-link/tl-wr703n">OpenWRT Table of Hardware: TL-WR703N</a></li>
@@ -77,7 +86,7 @@
 </main>
 
 <footer id="Fuss">
-  <small>© 2009–2026 Matthias Kreier</small>
+  <small data-i18n="footer_copy">© 2009–2026 Matthias Kreier · v2.0.0</small>
 </footer>
 
 </body>

@@ -13,7 +13,14 @@ function parseDateStr(dateStr) {
 	return new Date(y, m, d);
 }
 
+function t(key) {
+	return window.i18n ? window.i18n.t(key) : key;
+}
+
 function formatDisplayDate(dateStr) {
+	if (window.i18n && window.i18n.getLang() === 'en') {
+		return dateStr.slice(0, 4) + '-' + dateStr.slice(4, 6) + '-' + dateStr.slice(6, 8);
+	}
 	return dateStr.slice(6, 8) + '.' + dateStr.slice(4, 6) + '.' + dateStr.slice(0, 4);
 }
 
@@ -35,6 +42,16 @@ function initOverview() {
 				drawOverviewChart(filtered);
 			});
 
+			if (window.i18n) {
+				window.i18n.onChange(function() {
+					var filtered = currentYear === 'all'
+						? allDays
+						: allDays.filter(function(r) { return r.date.slice(0, 4) === currentYear; });
+					renderStats(filtered);
+					drawOverviewChart(filtered);
+				});
+			}
+
 			$(window).on('resize', function() {
 				var filtered = currentYear === 'all'
 					? allDays
@@ -43,7 +60,7 @@ function initOverview() {
 			});
 		})
 		.fail(function() {
-			$('#overview_chart').text('Konnte data/summary.json nicht laden.');
+			$('#overview_chart').text(t('ov_load_err'));
 		});
 }
 
@@ -77,10 +94,10 @@ function drawOverviewChart(rows) {
 	}
 
 	var data = new google.visualization.DataTable();
-	data.addColumn('date', 'Datum');
-	data.addColumn('number', 'Max (°C)');
-	data.addColumn('number', 'Mittel (°C)');
-	data.addColumn('number', 'Min (°C)');
+	data.addColumn('date', t('ana_axis_date'));
+	data.addColumn('number', t('series_max'));
+	data.addColumn('number', t('series_avg'));
+	data.addColumn('number', t('series_min'));
 
 	var chartRows = rows.map(function(r) {
 		return [parseDateStr(r.date), r.max, r.avg, r.min];
@@ -93,7 +110,7 @@ function drawOverviewChart(rows) {
 		lineWidth: 1.5,
 		legend: { position: 'top', alignment: 'end' },
 		hAxis: { format: 'MMM yyyy', gridlines: { color: '#eee' } },
-		vAxis: { title: 'Temperatur (°C)', gridlines: { color: '#eee' } },
+		vAxis: { title: t('axis_temp'), gridlines: { color: '#eee' } },
 		focusTarget: 'category'
 	};
 

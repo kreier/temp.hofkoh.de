@@ -3,11 +3,12 @@
   <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Temperatur in Hofkoh (2014–2016)</title>
+	<title data-i18n="ov_title">Temperatur in Hofkoh (2014–2016)</title>
 
 	<link rel="stylesheet" type="text/css" href="server/style.css">
 
 	<script type="text/javascript" src="server/jquery-3.5.1.min.js"></script>
+	<script type="text/javascript" src="server/i18n.js"></script>
 	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 	<script type="text/javascript">window.DATA_BASE = 'server/data/'; window.HISTORY_URL = 'history.html';</script>
 	<script type="text/javascript" src="server/dynamic.js"></script>
@@ -18,89 +19,97 @@
 <header id="Kopf">
   <div class="header-inner">
     <div>
-      <span class="site-title">Messdaten aus Hofkoh</span><br>
-      <span class="site-subtitle">WR703N mit OpenWRT als Server für 1-Wire (2014–2016)</span>
+      <span class="site-title" data-i18n="ov_header">Messdaten aus Hofkoh</span><br>
+      <span class="site-subtitle" data-i18n="ov_subtitle">WR703N mit OpenWRT als Server für 1-Wire (2014–2016)</span>
     </div>
   </div>
 </header>
 
 <nav class="topnav">
-  <a href="index.html" class="active">Overview</a>
-  <a href="history.html">Day Explorer</a>
-  <a href="analysis.html">Analysis</a>
-  <a href="classic/">Classic 2013 UI</a>
-  <a href="docs.html">Hardware &amp; Docs</a>
+  <div class="topnav-inner">
+    <div class="topnav-links">
+      <a href="index.html" class="active" data-i18n="nav_overview">Überblick</a>
+      <a href="history.html" data-i18n="nav_explorer">Tagesansicht</a>
+      <a href="analysis.html" data-i18n="nav_analysis">Analyse</a>
+      <a href="classic/" data-i18n="nav_classic">Klassik 2013</a>
+      <a href="docs.html" data-i18n="nav_docs">Hardware &amp; Doku</a>
+    </div>
+    <div class="lang-switch" aria-label="Sprache / Language">
+      <button type="button" class="lang-btn active" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
 </nav>
 
 <main class="container">
-  <p class="intro">
+  <p class="intro" data-i18n="ov_intro">
     Historische Außentemperaturdaten aus Hofkoh (Niedersachsen), automatisch gemessen alle 10 Minuten mit einem TP-Link TL-WR703N, OpenWRT, DS9490R und DS18S20.
   </p>
 
   <section class="stats-grid" id="stats-grid">
     <div class="stat-card">
-      <div class="stat-label">Zeitraum</div>
+      <div class="stat-label" data-i18n="stat_range">Zeitraum</div>
       <div class="stat-value" id="stat-range">–</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Tage / Messwerte</div>
+      <div class="stat-label" data-i18n="stat_count">Tage / Messwerte</div>
       <div class="stat-value" id="stat-count">–</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Minimum</div>
+      <div class="stat-label" data-i18n="stat_min">Minimum</div>
       <div class="stat-value stat-cold" id="stat-min">–</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Durchschnitt</div>
+      <div class="stat-label" data-i18n="stat_avg">Durchschnitt</div>
       <div class="stat-value" id="stat-avg">–</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Maximum</div>
+      <div class="stat-label" data-i18n="stat_max">Maximum</div>
       <div class="stat-value stat-warm" id="stat-max">–</div>
     </div>
   </section>
 
   <section class="panel">
     <div class="panel-header">
-      <h2>Temperaturverlauf (Tages-Min / Mittel / Max)</h2>
+      <h2 data-i18n="ov_chart_title">Temperaturverlauf (Tages-Min / Mittel / Max)</h2>
       <div class="filter-group" id="year-filters">
-        <button type="button" class="filter-btn active" data-year="all">Alle</button>
+        <button type="button" class="filter-btn active" data-year="all" data-i18n="filter_all">Alle</button>
         <button type="button" class="filter-btn" data-year="2014">2014</button>
         <button type="button" class="filter-btn" data-year="2015">2015</button>
         <button type="button" class="filter-btn" data-year="2016">2016</button>
       </div>
     </div>
-    <p class="hint">Klicke auf einen Tag im Diagramm, um die 10-Minuten-Messwerte im Day Explorer zu öffnen.</p>
+    <p class="hint" data-i18n="ov_hint">Klicke auf einen Tag im Diagramm, um die 10-Minuten-Messwerte in der Tagesansicht zu öffnen.</p>
     <div id="overview_chart" class="chart-box"></div>
   </section>
 
   <section class="cards-row">
     <div class="info-card">
-      <h3>Day Explorer</h3>
-      <p>Detailansicht eines einzelnen Tages im 10-Minuten-Raster im Vergleich zum Vortag, inklusive Rohdaten-Logs.</p>
-      <a class="btn" href="history.html">Day Explorer öffnen</a>
+      <h3 data-i18n="ov_card_day_title">Tagesansicht</h3>
+      <p data-i18n="ov_card_day_desc">Detailansicht eines einzelnen Tages im 10-Minuten-Raster im Vergleich zum Vortag, inklusive Rohdaten-Logs.</p>
+      <a class="btn" href="history.html" data-i18n="ov_card_day_btn">Tagesansicht öffnen</a>
     </div>
     <div class="info-card">
-      <h3>Analysis &amp; Heatmap</h3>
-      <p>Kalender-Heatmap aller 1,5 Jahre, Frost-/Sommertage, Tagesschwankungen, Monatsstatistik und Jahresvergleich 2015 vs. 2016.</p>
-      <a class="btn" href="analysis.html">Analyse öffnen</a>
+      <h3 data-i18n="ov_card_ana_title">Analyse &amp; Heatmap</h3>
+      <p data-i18n="ov_card_ana_desc">Kalender-Heatmap aller 1,5 Jahre, Frost-/Sommertage, Tagesschwankungen, Monatsstatistik und Jahresvergleich 2015 vs. 2016.</p>
+      <a class="btn" href="analysis.html" data-i18n="ov_card_ana_btn">Analyse öffnen</a>
     </div>
     <div class="info-card">
-      <h3>Classic 2013 UI</h3>
-      <p>Die ursprüngliche Oberfläche von 2013–2016 mit reparierten Bibliotheken und archivierten Messdaten vom 28.07.2016.</p>
-      <a class="btn btn-secondary" href="classic/">Classic UI ansehen</a>
+      <h3 data-i18n="ov_card_cls_title">Klassik 2013 UI</h3>
+      <p data-i18n="ov_card_cls_desc">Die ursprüngliche Oberfläche von 2013–2016 mit reparierten Bibliotheken und archivierten Messdaten vom 28.07.2016.</p>
+      <a class="btn btn-secondary" href="classic/" data-i18n="ov_card_cls_btn">Klassik UI ansehen</a>
     </div>
     <div class="info-card">
-      <h3>Hardware &amp; Dokumentation</h3>
-      <p>Bauanleitung, OpenWRT-Skripte, Schaltplan-PDF sowie der Hardware-Vergleich WR703N (2013) vs. ESP8266 (2020).</p>
-      <a class="btn btn-secondary" href="docs.html">Hardware &amp; Docs</a>
+      <h3 data-i18n="ov_card_doc_title">Hardware &amp; Dokumentation</h3>
+      <p data-i18n="ov_card_doc_desc">Bauanleitung, OpenWRT-Skripte, Schaltplan-PDF sowie der Hardware-Vergleich WR703N (2013) vs. ESP8266 (2020).</p>
+      <a class="btn btn-secondary" href="docs.html" data-i18n="ov_card_doc_btn">Hardware &amp; Doku</a>
       <a class="btn btn-secondary" href="server/info.pdf">info.pdf</a>
     </div>
   </section>
 </main>
 
 <footer id="Fuss">
-  <small>© 2009–2026 Matthias Kreier</small>
+  <small data-i18n="footer_copy">© 2009–2026 Matthias Kreier · v2.0.0</small>
 </footer>
 
 </body>

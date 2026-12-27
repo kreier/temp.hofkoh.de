@@ -38,28 +38,72 @@ body {
 
 .topnav {
     background-color: #0d1fa0;
+    padding: 0 20px;
+}
+
+.topnav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.topnav-links {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    padding: 0 20px;
 }
 
 .topnav a {
     color: #e6ecff;
     text-decoration: none;
-    padding: 10px 14px;
+    padding: 10px 14px 10px 0;
+    margin-right: 12px;
     font-size: 0.92rem;
     border-bottom: 3px solid transparent;
 }
 
 .topnav a:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
 }
 
 .topnav a.active {
     color: #fff;
     font-weight: bold;
     border-bottom-color: #d33;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    padding: 2px;
+    margin: 6px 0;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 0;
+    color: #e6ecff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.lang-btn.active {
+    background: #fff;
+    color: #102a43;
 }
 
 .container {
@@ -327,52 +371,17 @@ body {
     padding-bottom: 4px;
 }
 
-.heatmap-table {
-    border-collapse: separate;
-    border-spacing: 2px;
-}
-
-.heatmap-table th {
-    font-size: 0.72rem;
-    font-weight: normal;
-    color: #616e7c;
-    text-align: left;
-    padding: 0 0 2px;
-}
-
-.heatmap-weekday {
-    font-size: 0.68rem;
-    color: #616e7c;
-    padding-right: 4px;
-    text-align: right;
-    white-space: nowrap;
-}
-
-.hm-cell {
-    width: 13px;
-    height: 13px;
-    border-radius: 2px;
-    background: #ebedf0;
-    cursor: pointer;
+.heatmap-svg {
     display: block;
-    border: 1px solid rgba(16, 42, 67, 0.06);
 }
 
-.hm-cell.empty {
-    background: #f0f2f5;
-    cursor: default;
-    border-color: transparent;
+.hm-rect {
+    cursor: pointer;
 }
 
-.hm-cell.outside {
-    background: transparent;
-    cursor: default;
-    border-color: transparent;
-}
-
-.hm-cell:not(.empty):not(.outside):hover {
-    outline: 2px solid #102a43;
-    outline-offset: 0;
+.hm-rect:hover {
+    stroke: #102a43;
+    stroke-width: 1.5;
 }
 
 .heatmap-legend {

@@ -17,9 +17,9 @@ Detailed description in [software](software).
 
 I created a pdf document that documents all building and programming steps for this project. It can be found in the [documentation](https://github.com/kreier/temp.hofkoh.de/blob/main/documentation/info.pdf) folder.
 
-## Live Historic Data Viewer
+## Live Historic Data Viewer (v2.0.0)
 
-592 days of archived 10-minute temperature readings (2014-12-12 to 2016-07-28, 83,746 measurements) extracted from `server2013/data.7z` are published in a unified UI:
+592 days of archived 10-minute temperature readings (2014-12-12 to 2016-07-28, 83,746 measurements) extracted from `server2013/data.7z` are published in a unified bilingual (DE / EN, defaulting to German) UI:
 
 - [Overview (Landing Page)](index.html) – daily min / avg / max chart with year filters and summary statistics
 - [Day Explorer](history.html) – 10-minute comparison chart (selected day vs. previous day), date picker, and expandable raw logs

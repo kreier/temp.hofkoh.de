@@ -20,7 +20,14 @@ function formatInputDate(date) {
 	return year + '-' + month + '-' + day;
 }
 
+function t(key) {
+	return window.i18n ? window.i18n.t(key) : key;
+}
+
 function formatDisplayDate(date) {
+	if (window.i18n && window.i18n.getLang() === 'en') {
+		return formatInputDate(date);
+	}
 	return date.getDate() + '. ' + (date.getMonth() + 1) + '. ' + date.getFullYear();
 }
 
@@ -82,16 +89,21 @@ function initHistory() {
 			if (rows[i].min < coldest.min) coldest = rows[i];
 			if (rows[i].max > hottest.max) hottest = rows[i];
 		}
-		$('<button type="button" class="filter-btn"></button>')
+		var $coldBtn = $('<button type="button" class="filter-btn extreme-btn"></button>')
 			.attr('data-date', coldest.date)
-			.text('Kältester Tag (' + coldest.min.toFixed(1) + ' °C)')
 			.appendTo('#quick-jumps');
-		$('<button type="button" class="filter-btn"></button>')
+		var $hotBtn = $('<button type="button" class="filter-btn extreme-btn"></button>')
 			.attr('data-date', hottest.date)
-			.text('Wärmster Tag (' + hottest.max.toFixed(1) + ' °C)')
 			.appendTo('#quick-jumps');
+		function labelExtremes() {
+			$coldBtn.text(t('hist_coldest') + ' (' + coldest.min.toFixed(1) + ' °C)');
+			$hotBtn.text(t('hist_hottest') + ' (' + hottest.max.toFixed(1) + ' °C)');
+		}
+		labelExtremes();
+		if (window.i18n) window.i18n.onChange(labelExtremes);
 	});
 
+	if (window.i18n) window.i18n.onChange(drawHistoryChart);
 	drawHistoryChart();
 }
 
@@ -140,8 +152,8 @@ function drawHistoryChart() {
 	}
 
 	$.when(fetchLog(currentStr), fetchLog(prevStr)).done(function(hText, gText) {
-		$('#heute').text(hText || 'Keine Daten für ' + currentStr);
-		$('#gestern').text(gText || 'Keine Daten für ' + prevStr);
+		$('#heute').text(hText || t('hist_no_data_for') + currentStr);
+		$('#gestern').text(gText || t('hist_no_data_for') + prevStr);
 
 		var hEntries = hText ? parseLog(hText) : [];
 		var gEntries = gText ? parseLog(gText) : [];
@@ -149,12 +161,12 @@ function drawHistoryChart() {
 
 		var rowCount = Math.max(hEntries.length, gEntries.length);
 		if (rowCount === 0) {
-			$('#chart_div').text('Keine Messdaten für diesen Tag vorhanden.');
+			$('#chart_div').text(t('hist_no_data'));
 			return;
 		}
 
 		var data = new google.visualization.DataTable();
-		data.addColumn('string', 'Uhrzeit');
+		data.addColumn('string', t('axis_time'));
 		data.addColumn('number', formatDisplayDate(currentDate));
 		data.addColumn('number', formatDisplayDate(prevDate));
 		data.addRows(rowCount);
@@ -171,12 +183,12 @@ function drawHistoryChart() {
 		}
 
 		var options = {
-			title: 'Temperaturverlauf in Hofkoh – ' + formatDisplayDate(currentDate),
+			title: t('hist_chart_prefix') + formatDisplayDate(currentDate),
 			chartArea: { left: 56, right: 24, top: 48, bottom: 52 },
 			colors: ['#d33', '#12c'],
 			legend: { position: 'top', alignment: 'end' },
-			hAxis: { title: 'Uhrzeit', titleTextStyle: { color: '#333' } },
-			vAxis: { title: 'Temperatur (°C)' },
+			hAxis: { title: t('axis_time'), titleTextStyle: { color: '#333' } },
+			vAxis: { title: t('axis_temp') },
 			focusTarget: 'category'
 		};
 
