@@ -2,7 +2,7 @@ google.charts.load('current', {'packages':['corechart']});
 google.charts.setOnLoadCallback(initHistory);
 
 var DATA_BASE = window.DATA_BASE || 'data/';
-var DEFAULT_DATE = '20160728';
+var DEFAULT_DATE = '20141228';
 var MIN_DATE = '2014-12-12';
 var MAX_DATE = '2016-07-28';
 

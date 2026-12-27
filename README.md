@@ -17,7 +17,7 @@ Detailed description in [software](software).
 
 I created a pdf document that documents all building and programming steps for this project. It can be found in the [documentation](https://github.com/kreier/temp.hofkoh.de/blob/main/documentation/info.pdf) folder.
 
-## Live Historic Data Viewer (v2.0.1)
+## Live Historic Data Viewer (v2.0.2)
 
 The archived 10-minute temperature readings from Hofkoh (December 2014 to July 2016: **2014-12-12 to 2016-07-28**, 592 valid days, 83,746 measurements; min **−8.81 °C**, avg **9.92 °C**, max **36.12 °C**) extracted from `server2013/data.7z` are published in a unified bilingual (DE / EN, defaulting to German) UI:
 
@@ -66,6 +66,7 @@ In 2020:
 - **v1.0** (July 2020) – Initial documented release of the 2013–2016 Hofkoh station, `software/` scripts, `server2013/` archive, and ESP8266 hardware comparison.
 - **v2.0.0** (December 2026) – Removed hardcoded FTP credentials, extracted all historic logs (2014-12-12 to 2016-07-28), promoted the unified web UI to the root with Overview, Day Explorer, Analysis & Heatmap, Classic 2013 UI, Hardware & Docs, and DE/EN language switch.
 - **v2.0.1** (December 2026) – Full-width responsive SVG heatmaps with centered month labels, stacked full-width distribution and range charts, updated hardware sums and comparison table.
+- **v2.0.2** (December 2026) – Removed 759 `85 °C` DS18S20 reset and 16 `127.875 °C` bus-error outliers from `server/data/*.log` (preserving `server2013/data.7z`), added **Messlücken / Missing data** equipment-health heatmap mode and tooltip stats, and defaulted Day Explorer and Classic 2013 UI to `2014-12-28`.
 
 ## Original Firmware
 

@@ -35,8 +35,8 @@ function drawClassicChart() {
 		document.getElementById('wlan').textContent = wlan;
 	}
 
-	var heuteStr = '20160728';
-	var gesternStr = '20160727';
+	var heuteStr = '20141228';
+	var gesternStr = '20141227';
 
 	$.when(fetchClassicLog(heuteStr), fetchClassicLog(gesternStr)).done(function(hText, gText) {
 		$('#heute').text(hText || 'Keine Daten für ' + heuteStr);
@@ -61,8 +61,8 @@ function drawClassicChart() {
 
 		var data = new google.visualization.DataTable();
 		data.addColumn('string', t('axis_time'));
-		data.addColumn('number', '28.07.2016');
-		data.addColumn('number', '27.07.2016');
+		data.addColumn('number', '28.12.2014');
+		data.addColumn('number', '27.12.2014');
 		data.addRows(rowCount);
 
 		for (var i = 0; i < rowCount; i++) {

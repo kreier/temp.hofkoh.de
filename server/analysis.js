@@ -131,12 +131,20 @@ function initAnalysis() {
 		});
 }
 
+function colorForMissing(missing) {
+	if (!missing || missing <= 0) return '#2a9d4e';
+	if (missing <= 5) return lerpColor([209, 240, 179], [250, 204, 21], missing / 5);
+	if (missing <= 30) return lerpColor([250, 204, 21], [200, 30, 30], (missing - 5) / 25);
+	return '#7f1d1d';
+}
+
 function getMetricColor(row, metric) {
 	if (metric === 'avg') return colorForTemp(row.avg, -6, 26);
 	if (metric === 'min') return colorForTemp(row.min, -10, 20);
 	if (metric === 'max') return colorForTemp(row.max, -4, 36);
 	if (metric === 'range') return colorForRange(row.range);
 	if (metric === 'delta') return row.delta == null ? '#e5e7eb' : colorForDelta(row.delta);
+	if (metric === 'missing') return colorForMissing(row.missing);
 	return '#e5e7eb';
 }
 
@@ -156,6 +164,10 @@ function renderLegend(metric) {
 	} else if (metric === 'range') {
 		grad = 'linear-gradient(to right, #e8f5e9, #ffc107, #b71c1c)';
 		low = '0 °C'; high = '22 °C';
+	} else if (metric === 'missing') {
+		grad = 'linear-gradient(to right, #2a9d4e, #facc15, #c81e1e, #7f1d1d)';
+		low = t('hm_leg_complete');
+		high = t('hm_leg_gaps');
 	} else {
 		grad = 'linear-gradient(to right, #122cb4, #f5f7fa, #c81e1e)';
 		low = '-8 °C (' + t('hm_leg_colder') + ')';
@@ -296,6 +308,12 @@ function renderHeatmap(metric) {
 						}
 						if (r.yoy != null) {
 							html += '<br>' + t('hm_tt_yoy') + ': ' + fmtSigned(r.yoy, 1) + ' °C';
+						}
+						if (r.missing != null) {
+							html += '<br>' + t('hm_tt_missing') + ': ' + r.missing + '/144';
+							if (r.outliers > 0) {
+								html += ' (' + t('hm_tt_outliers') + ': ' + r.outliers + ')';
+							}
 						}
 						$tooltip.html(html).show();
 						positionTooltip(e, $tooltip);
