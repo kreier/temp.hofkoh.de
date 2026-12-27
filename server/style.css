@@ -373,6 +373,8 @@ body {
 
 .heatmap-svg {
     display: block;
+    width: 100%;
+    height: auto;
 }
 
 .hm-rect {

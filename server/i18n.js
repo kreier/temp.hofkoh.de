@@ -11,8 +11,8 @@
 			nav_docs: 'Hardware & Doku',
 
 			// Common
-			footer_copy: '© 2009–2026 Matthias Kreier · v2.0.0',
-			footer_classic: '© 2009–2020 Matthias Kreier · v2.0.0',
+			footer_copy: '© 2009–2026 Matthias Kreier · v2.0.1',
+			footer_classic: '© 2009–2020 Matthias Kreier · v2.0.1',
 			months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
 			months_full: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
 			weekdays: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
@@ -164,8 +164,8 @@
 			nav_docs: 'Hardware & Docs',
 
 			// Common
-			footer_copy: '© 2009–2026 Matthias Kreier · v2.0.0',
-			footer_classic: '© 2009–2020 Matthias Kreier · v2.0.0',
+			footer_copy: '© 2009–2026 Matthias Kreier · v2.0.1',
+			footer_classic: '© 2009–2020 Matthias Kreier · v2.0.1',
 			months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 			months_full: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 			weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],

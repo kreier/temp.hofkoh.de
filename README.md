@@ -17,9 +17,9 @@ Detailed description in [software](software).
 
 I created a pdf document that documents all building and programming steps for this project. It can be found in the [documentation](https://github.com/kreier/temp.hofkoh.de/blob/main/documentation/info.pdf) folder.
 
-## Live Historic Data Viewer (v2.0.0)
+## Live Historic Data Viewer (v2.0.1)
 
-592 days of archived 10-minute temperature readings (2014-12-12 to 2016-07-28, 83,746 measurements) extracted from `server2013/data.7z` are published in a unified bilingual (DE / EN, defaulting to German) UI:
+The archived 10-minute temperature readings from Hofkoh (December 2014 to July 2016: **2014-12-12 to 2016-07-28**, 592 valid days, 83,746 measurements; min **−8.81 °C**, avg **9.92 °C**, max **36.12 °C**) extracted from `server2013/data.7z` are published in a unified bilingual (DE / EN, defaulting to German) UI:
 
 - [Overview (Landing Page)](index.html) – daily min / avg / max chart with year filters and summary statistics
 - [Day Explorer](history.html) – 10-minute comparison chart (selected day vs. previous day), date picker, and expandable raw logs
@@ -33,33 +33,39 @@ In 2020 it was updated to Ho Chi Minh City. And with an ESP8266 and LM35 the sta
 
 ## Hardware documentation 2020
 
-In 2013:
+In 2013 (priced in 2020 USD):
 
 - TP-Link WR703N ([at aliexpress 2020](https://www.aliexpress.com/item/32871332539.html)) for 34.25 USD
 - DS18S20 ([DS18B20](https://icdayroi.com/ds18b20) for 22.000₫ = 0.95 USD)
-- DS9490R OneWire USB adapter [DS9490R USB:1-Wire RJ11 Adapter](https://www.aliexpress.com/item/32295178029.html) for 27.50 USD
+- DS9490R OneWire USB adapter ([DS9490R USB:1-Wire RJ11 Adapter](https://www.aliexpress.com/item/32295178029.html)) for 27.50 USD
+- **Total (2013 setup): 62.70 USD** *(original 2013 EUR cost: 53.39 €)*
 
 In 2020:
 
 - ESP8266 ([Arduino ESP8266 NodeMcu Lua WIFI V3](https://icdayroi.com/arduino-nodemcu-lua-wifi-v3) for 78.000₫ = 3.38 USD)
 - LM35 ([LM35DZ/NOPB](https://icdayroi.com/lm35dz-nopb) for 20.000₫ = 0.87 USD)
+- **Total (2020 setup): 4.25 USD** *(~93% less; 2019 EUR cost: 3.77 €)*
 
 ![ESP8266](documentation/2020_esp8266.jpg)
 
 ## Hardware comparison 2026
 
-I made a markdown table
+| Feature | TL-WR703N (2013) | ESP8266 (2020) |
+|:---|:---:|:---:|
+| CPU | Atheros AR9331 | Tensilica L106 |
+| Architecture | MIPS 24Kc | Xtensa |
+| CPU frequency | 400 MHz | 160 MHz |
+| RAM | 32,768 kByte (32 MByte) | 160 kByte |
+| Flash | 4 MByte | 4 MByte |
+| WLAN | 802.11 b/g/n | 802.11 b/g/n |
+| Kernel / SDK | Linux 3.3.8 (OpenWRT) | NonOS / RTOS SDK |
+| Release | 2012-08-21 | 2014-08 |
 
-|              | TL-WR703N      | ESP8266        |
-|--------------|----------------|----------------|
-| CPU          | Atheros AR9331 | Tensilica L106 |
-| Architecture | MIPS 24Kc      | Xtensa         |
-| MHz          |            400 |            160 |
-| RAM          | 32 MB          | 160 KB         |
-| Flash        | 4 MB           | 4 MB           |
-| WLAN         | b/g/n          | b/g/n          |
-| Kernel       | 3.3.8          |                |
-| release      |     2012-08-21 |                |
+## Releases
+
+- **v1.0** (July 2020) – Initial documented release of the 2013–2016 Hofkoh station, `software/` scripts, `server2013/` archive, and ESP8266 hardware comparison.
+- **v2.0.0** (December 2026) – Removed hardcoded FTP credentials, extracted all historic logs (2014-12-12 to 2016-07-28), promoted the unified web UI to the root with Overview, Day Explorer, Analysis & Heatmap, Classic 2013 UI, Hardware & Docs, and DE/EN language switch.
+- **v2.0.1** (December 2026) – Full-width responsive SVG heatmaps with centered month labels, stacked full-width distribution and range charts, updated hardware sums and comparison table.
 
 ## Original Firmware
 

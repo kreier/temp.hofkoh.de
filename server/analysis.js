@@ -184,11 +184,11 @@ function renderHeatmap(metric) {
 	var months = t('months');
 	var weekdays = t('weekdays');
 
-	var cell = 13;
-	var gap = 2;
+	var cell = 16;
+	var gap = 2.5;
 	var step = cell + gap;
-	var leftPad = 28;
-	var topPad = 18;
+	var leftPad = 32;
+	var topPad = 20;
 	var cols = 53;
 	var svgWidth = leftPad + cols * step + 2;
 	var svgHeight = topPad + 7 * step + 2;
@@ -204,7 +204,6 @@ function renderHeatmap(metric) {
 
 	years.forEach(function(cfg) {
 		var jan1 = new Date(cfg.year, 0, 1);
-		var dec31 = new Date(cfg.year, 11, 31);
 		var startDow = (jan1.getDay() + 6) % 7; // Mon=0 .. Sun=6
 		var gridStart = new Date(jan1.getTime());
 		gridStart.setDate(gridStart.getDate() - startDow);
@@ -218,34 +217,37 @@ function renderHeatmap(metric) {
 
 		var svg = svgEl('svg', {
 			'class': 'heatmap-svg',
-			width: svgWidth,
-			height: svgHeight,
-			viewBox: '0 0 ' + svgWidth + ' ' + svgHeight
+			viewBox: '0 0 ' + svgWidth + ' ' + svgHeight,
+			preserveAspectRatio: 'xMidYMid meet'
 		});
 
 		// Weekday labels (Mo, Mi, Fr, So)
 		for (var wd = 0; wd < 7; wd += 2) {
 			var wt = svgEl('text', {
 				x: leftPad - 6,
-				y: topPad + wd * step + cell - 2,
+				y: topPad + wd * step + cell - 3,
 				'text-anchor': 'end',
-				'font-size': '9.5',
+				'font-size': '10.5',
 				fill: '#616e7c'
 			});
 			wt.textContent = weekdays[wd];
 			svg.appendChild(wt);
 		}
 
-		// Track month-start positions and day cells for exact boundaries
+		// Track month column spans for centered month labels
 		var cellMeta = {};
 		for (var m = cfg.startMonth; m <= cfg.endMonth; m++) {
 			var firstOfMonth = new Date(cfg.year, m, 1);
-			var diffDays = Math.round((firstOfMonth - gridStart) / 86400000);
-			var weekIdx = Math.floor(diffDays / 7);
+			var lastOfMonth = new Date(cfg.year, m + 1, 0);
+			var firstCol = Math.floor(Math.round((firstOfMonth - gridStart) / 86400000) / 7);
+			var lastCol = Math.floor(Math.round((lastOfMonth - gridStart) / 86400000) / 7);
+			var centerX = leftPad + ((firstCol + lastCol) / 2) * step + cell / 2;
 			var mt = svgEl('text', {
-				x: leftPad + weekIdx * step,
-				y: 11,
-				'font-size': '10',
+				x: centerX,
+				y: 12,
+				'text-anchor': 'middle',
+				'font-size': '11',
+				'font-weight': '600',
 				fill: '#486581'
 			});
 			mt.textContent = months[m];
@@ -542,11 +544,11 @@ function drawHistogram(rows) {
 	}
 
 	var options = {
-		chartArea: { left: 48, right: 16, top: 20, bottom: 56 },
+		chartArea: { left: 56, right: 24, top: 20, bottom: 48 },
 		colors: ['#12c'],
 		legend: { position: 'none' },
 		vAxis: { title: t('ana_hist_y') },
-		hAxis: { slantedText: true, slantedTextAngle: 45 }
+		hAxis: { slantedText: false }
 	};
 	new google.visualization.ColumnChart(document.getElementById('hist_chart')).draw(data, options);
 }
@@ -560,7 +562,7 @@ function drawRangeChart(rows) {
 	});
 
 	var options = {
-		chartArea: { left: 48, right: 16, top: 20, bottom: 48 },
+		chartArea: { left: 56, right: 24, top: 20, bottom: 48 },
 		colors: ['#d97706'],
 		legend: { position: 'none' },
 		vAxis: { title: 'Max − Min (°C)' },
