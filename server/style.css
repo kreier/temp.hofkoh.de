@@ -310,6 +310,189 @@ body {
     margin: 8px 0 0;
 }
 
+/* Heatmap (GitHub-style year grids) */
+.heatmap-year {
+    margin-bottom: 18px;
+}
+
+.heatmap-year-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #102a43;
+    margin: 0 0 6px;
+}
+
+.heatmap-scroll {
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.heatmap-table {
+    border-collapse: separate;
+    border-spacing: 2px;
+}
+
+.heatmap-table th {
+    font-size: 0.72rem;
+    font-weight: normal;
+    color: #616e7c;
+    text-align: left;
+    padding: 0 0 2px;
+}
+
+.heatmap-weekday {
+    font-size: 0.68rem;
+    color: #616e7c;
+    padding-right: 4px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.hm-cell {
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
+    background: #ebedf0;
+    cursor: pointer;
+    display: block;
+    border: 1px solid rgba(16, 42, 67, 0.06);
+}
+
+.hm-cell.empty {
+    background: #f0f2f5;
+    cursor: default;
+    border-color: transparent;
+}
+
+.hm-cell.outside {
+    background: transparent;
+    cursor: default;
+    border-color: transparent;
+}
+
+.hm-cell:not(.empty):not(.outside):hover {
+    outline: 2px solid #102a43;
+    outline-offset: 0;
+}
+
+.heatmap-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: #616e7c;
+}
+
+.legend-bar {
+    height: 10px;
+    width: 180px;
+    border-radius: 3px;
+    border: 1px solid rgba(16, 42, 67, 0.12);
+}
+
+.hm-tooltip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    background: #102a43;
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    max-width: 240px;
+    display: none;
+}
+
+/* Analysis tables */
+.data-table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e4e7eb;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+    text-align: left;
+}
+
+.data-table thead th {
+    background: #f0f4f8;
+    color: #102a43;
+    font-weight: bold;
+}
+
+.data-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.delta-pos {
+    color: #c81e1e;
+}
+
+.delta-neg {
+    color: #12c;
+}
+
+.records-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.record-item {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.record-label {
+    font-size: 0.75rem;
+    color: #616e7c;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.record-value {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #102a43;
+    margin: 2px 0;
+}
+
+.record-meta {
+    font-size: 0.78rem;
+    color: #486581;
+}
+
+.record-meta a {
+    color: #12c;
+}
+
+/* Docs page */
+.docs-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #d9e2ec;
+    margin: 8px 0;
+}
+
 p, h2, h3, h4 {
     padding: 0 8px;
 }

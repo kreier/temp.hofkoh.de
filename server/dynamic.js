@@ -1,6 +1,8 @@
 google.charts.load('current', {'packages':['corechart']});
 google.charts.setOnLoadCallback(initOverview);
 
+var DATA_BASE = window.DATA_BASE || 'data/';
+var HISTORY_URL = window.HISTORY_URL || 'history.html';
 var allDays = [];
 var currentYear = 'all';
 
@@ -16,7 +18,7 @@ function formatDisplayDate(dateStr) {
 }
 
 function initOverview() {
-	$.getJSON('data/summary.json')
+	$.getJSON(DATA_BASE + 'summary.json')
 		.done(function(rows) {
 			allDays = rows;
 			renderStats(rows);
@@ -101,7 +103,7 @@ function drawOverviewChart(rows) {
 		if (selection.length > 0 && selection[0].row != null) {
 			var picked = rows[selection[0].row];
 			if (picked) {
-				window.location.href = 'history.html?date=' + picked.date;
+				window.location.href = HISTORY_URL + '?date=' + picked.date;
 			}
 		}
 	});

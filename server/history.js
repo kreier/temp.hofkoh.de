@@ -1,6 +1,7 @@
 google.charts.load('current', {'packages':['corechart']});
 google.charts.setOnLoadCallback(initHistory);
 
+var DATA_BASE = window.DATA_BASE || 'data/';
 var DEFAULT_DATE = '20160728';
 var MIN_DATE = '2014-12-12';
 var MAX_DATE = '2016-07-28';
@@ -46,7 +47,7 @@ function parseLog(text) {
 }
 
 function fetchLog(dateStr) {
-	return $.ajax({ url: 'data/' + dateStr + '.log', dataType: 'text' })
+	return $.ajax({ url: DATA_BASE + dateStr + '.log', dataType: 'text' })
 		.then(function(text) { return text; }, function() { return ''; });
 }
 
@@ -73,7 +74,7 @@ function initHistory() {
 	});
 
 	// Populate hottest/coldest quick-jump buttons from summary.json
-	$.getJSON('data/summary.json').done(function(rows) {
+	$.getJSON(DATA_BASE + 'summary.json').done(function(rows) {
 		if (!rows || rows.length === 0) return;
 		var coldest = rows[0];
 		var hottest = rows[0];

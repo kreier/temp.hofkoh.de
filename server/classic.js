@@ -16,8 +16,10 @@ function parseClassicLog(text) {
 	return entries;
 }
 
+var DATA_BASE = window.DATA_BASE || 'data/';
+
 function fetchClassicLog(dateStr) {
-	return $.ajax({ url: 'data/' + dateStr + '.log', dataType: 'text' })
+	return $.ajax({ url: DATA_BASE + dateStr + '.log', dataType: 'text' })
 		.then(function(text) { return text; }, function() { return ''; });
 }
 

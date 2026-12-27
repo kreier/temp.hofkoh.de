@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Analysis &amp; Heatmap – Temperatur in Hofkoh</title>
+
+	<link rel="stylesheet" type="text/css" href="server/style.css">
+
+	<script type="text/javascript" src="server/jquery-3.5.1.min.js"></script>
+	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+	<script type="text/javascript">window.DATA_BASE = 'server/data/'; window.HISTORY_URL = 'history.html';</script>
+	<script type="text/javascript" src="server/analysis.js"></script>
+  </head>
+
+<body>
+
+<header id="Kopf">
+  <div class="header-inner">
+    <div>
+      <span class="site-title">Analyse &amp; Heatmap</span><br>
+      <span class="site-subtitle">Saisonaler Verlauf, Rekorde, Tagesschwankungen &amp; Jahresvergleich (2014–2016)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <a href="index.html">Overview</a>
+  <a href="history.html">Day Explorer</a>
+  <a href="analysis.html" class="active">Analysis</a>
+  <a href="classic/">Classic 2013 UI</a>
+  <a href="docs.html">Hardware &amp; Docs</a>
+</nav>
+
+<main class="container">
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Kalender-Heatmap (Wochen × Wochentage)</h2>
+      <div class="filter-group" id="heatmap-metrics">
+        <button type="button" class="filter-btn active" data-metric="avg">Mittelwert</button>
+        <button type="button" class="filter-btn" data-metric="min">Minimum</button>
+        <button type="button" class="filter-btn" data-metric="max">Maximum</button>
+        <button type="button" class="filter-btn" data-metric="range">Tagesspanne</button>
+        <button type="button" class="filter-btn" data-metric="delta">Δ zum Vortag</button>
+      </div>
+    </div>
+    <p class="hint">Gestapelte Jahreskalender machen Jan–Jul 2015 direkt mit Jan–Jul 2016 vergleichbar. Überfahre einen Tag für Details (inkl. Vergleich zum Vortag und Vorjahr) oder klicke ihn an.</p>
+    <div id="heatmap-container"></div>
+    <div class="heatmap-legend" id="heatmap-legend"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Rekorde, Extreme &amp; Kennzahlen</h2>
+    <div class="records-grid" id="records-grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Jahresvergleich: 2015 vs. 2016 (Tagesmittel)</h2>
+    <p class="hint">Überlagerung der Tagesmittelwerte nach Kalendertag (Januar–Dezember 2015 vs. Januar–Juli 2016).</p>
+    <div id="yoy_chart" class="chart-box"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Monatsübersicht &amp; Vergleich zum Vorjahr</h2>
+    <div id="monthly_chart" class="chart-box"></div>
+    <div class="data-table-wrap" style="margin-top: 16px;">
+      <table class="data-table" id="monthly-table">
+        <thead>
+          <tr>
+            <th>Monat</th>
+            <th>Tage</th>
+            <th>Min (°C)</th>
+            <th>Mittel (°C)</th>
+            <th>Max (°C)</th>
+            <th>Ø Spanne (°C)</th>
+            <th>Frosttage</th>
+            <th>Sommertage</th>
+            <th>Δ zum Vorjahr</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cards-row">
+    <div class="info-card" style="grid-column: span 1;">
+      <h3>Verteilung der Tagesmittel (2 °C-Schritte)</h3>
+      <div id="hist_chart" style="width:100%; height:320px;"></div>
+    </div>
+    <div class="info-card" style="grid-column: span 1;">
+      <h3>Tagesspanne (Max − Min) im Verlauf</h3>
+      <div id="range_chart" style="width:100%; height:320px;"></div>
+    </div>
+  </section>
+</main>
+
+<div class="hm-tooltip" id="hm-tooltip"></div>
+
+<footer id="Fuss">
+  <small>© 2009–2026 Matthias Kreier</small>
+</footer>
+
+</body>
+</html>

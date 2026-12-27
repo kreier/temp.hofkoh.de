@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+	<meta charset="utf-8">
+	<meta name="date" content="2013-11-23">
+	<title>Classic UI – Sonne und Temperatur in Hofkoh</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link rel="stylesheet" type="text/css" href="../server/style.css">
+
+	<script type="text/javascript" src="../server/data.js"></script>
+	<script type="text/javascript" src="../server/jquery-3.5.1.min.js"></script>
+	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+	<script type="text/javascript">window.DATA_BASE = '../server/data/';</script>
+	<script type="text/javascript" src="../server/classic.js"></script>
+  </head>
+
+<body>
+
+<div id="Kopf">
+  <span style="font-size: 150%;"><b>Messdaten aus Hofkoh</b></span><br>
+  <span style="font-size: 66%;">WR703N mit OpenWRT als Server für 1wire</span>
+</div>
+
+<nav class="topnav">
+  <a href="../index.html">Overview</a>
+  <a href="../history.html">Day Explorer</a>
+  <a href="../analysis.html">Analysis</a>
+  <a href="index.html" class="active">Classic 2013 UI</a>
+  <a href="../docs.html">Hardware &amp; Docs</a>
+</nav>
+
+<p id="versuch">Die folgenden Daten wurden automatisch mit einem Server auf OpenWRT und 1Wire erstellt und auf diese Website hochgeladen. Sie sind nur zur privaten Verwendung vorgesehen. (Archiv-Ansicht des letzten Tages: 28.07.2016)</p>
+
+<h2 style="border: 0; padding: 10px; color: white; background-color: #d33; margin: 0;">Temperatur der letzten Stunde (Archiv: 28.07.2016)</h2>
+
+<p>Datum und Zeit: <span id="tempea">[script loading]</span></p>
+
+<p>Temperatur:</p>
+
+<p style="text-align:center;">
+<span style="text-align:center; margin:10px; padding:10px; font-size: x-large; background:lightgreen;">
+<span id="tempeb">–</span> °C</span></p>
+
+<p><span id="uptime">0d 00:00:01</span></p>
+
+<p><span id="wlan">00/00</span>
+<span style="float:right;"><a href="../server/info.pdf">Information</a></span></p>
+
+<div id="chart_div" style="width: 100%; height: 460px;"></div>
+
+<p style="text-align:center;">
+<span style="text-align:center; margin:10px; padding:10px; font-size: large; background:lightblue; display:inline-block;"><a href="../history.html">Historische Messwerte (Day Explorer)</a></span></p>
+
+<p>heute (28.07.2016):</p>
+<pre style="margin:10px;"><span id="heute">date time measured temperature</span></pre>
+<p>gestern (27.07.2016):</p>
+<pre style="margin:10px;"><span id="gestern">date time measured temperature</span></pre>
+
+<div id="Fuss">
+<small><a id="bottom">© 2009–2020</a> Matthias Kreier</small>
+</div>
+
+</body>
+</html>

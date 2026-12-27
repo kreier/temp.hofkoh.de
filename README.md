@@ -19,11 +19,13 @@ I created a pdf document that documents all building and programming steps for t
 
 ## Live Historic Data Viewer
 
-592 days of archived 10-minute temperature readings (2014-12-12 to 2016-07-28, 83,746 measurements) extracted from `server2013/data.7z` can be browsed in three ways:
+592 days of archived 10-minute temperature readings (2014-12-12 to 2016-07-28, 83,746 measurements) extracted from `server2013/data.7z` are published in a unified UI:
 
-- [Historic Overview (2014–2016)](server/index.html) – daily min / avg / max chart with year filters and summary statistics
-- [Day Explorer](server/history.html) – 10-minute comparison chart (selected day vs. previous day), date picker, and expandable raw logs
-- [Classic 2013 UI](server/classic.html) – the original 2013–2016 look restored with updated libraries and archived data
+- [Overview (Landing Page)](index.html) – daily min / avg / max chart with year filters and summary statistics
+- [Day Explorer](history.html) – 10-minute comparison chart (selected day vs. previous day), date picker, and expandable raw logs
+- [Analysis & Heatmap](analysis.html) – stacked calendar heatmaps (avg, min, max, daily range, day-over-day change), extremes, monthly YoY table, histogram, and 2015 vs. 2016 overlay
+- [Classic 2013 UI](classic/) – the original 2013–2016 look restored with updated libraries and archived data
+- [Hardware & Docs](docs.html) – hardware comparison, photos, and PDF documentation in the same style
 
 ## New station in Ho Chi Minh City
 
