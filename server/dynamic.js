@@ -1,83 +1,109 @@
 google.charts.load('current', {'packages':['corechart']});
-google.charts.setOnLoadCallback(drawChart);
+google.charts.setOnLoadCallback(initOverview);
 
-function formatDate(date) {
-	var year = String(date.getFullYear());
-	var month = String(date.getMonth() + 1).padStart(2, '0');
-	var day = String(date.getDate()).padStart(2, '0');
-	return year + month + day;
+var allDays = [];
+var currentYear = 'all';
+
+function parseDateStr(dateStr) {
+	var y = parseInt(dateStr.slice(0, 4), 10);
+	var m = parseInt(dateStr.slice(4, 6), 10) - 1;
+	var d = parseInt(dateStr.slice(6, 8), 10);
+	return new Date(y, m, d);
 }
 
-function parseLog(text) {
-	var entries = [];
-	var lines = text.trim().split(/\r?\n/);
-	for (var i = 1; i < lines.length; i++) {
-		var parts = lines[i].trim().split(/\s+/);
-		if (parts.length >= 3) {
-			var temp = parseFloat(parts[2]);
-			if (!isNaN(temp)) {
-				entries.push({ time: parts[1], temp: temp });
-			}
-		}
+function formatDisplayDate(dateStr) {
+	return dateStr.slice(6, 8) + '.' + dateStr.slice(4, 6) + '.' + dateStr.slice(0, 4);
+}
+
+function initOverview() {
+	$.getJSON('data/summary.json')
+		.done(function(rows) {
+			allDays = rows;
+			renderStats(rows);
+			drawOverviewChart(rows);
+
+			$('#year-filters').on('click', '.filter-btn', function() {
+				$('#year-filters .filter-btn').removeClass('active');
+				$(this).addClass('active');
+				currentYear = String($(this).data('year'));
+				var filtered = currentYear === 'all'
+					? allDays
+					: allDays.filter(function(r) { return r.date.slice(0, 4) === currentYear; });
+				renderStats(filtered);
+				drawOverviewChart(filtered);
+			});
+
+			$(window).on('resize', function() {
+				var filtered = currentYear === 'all'
+					? allDays
+					: allDays.filter(function(r) { return r.date.slice(0, 4) === currentYear; });
+				drawOverviewChart(filtered);
+			});
+		})
+		.fail(function() {
+			$('#overview_chart').text('Konnte data/summary.json nicht laden.');
+		});
+}
+
+function renderStats(rows) {
+	if (!rows || rows.length === 0) {
+		return;
 	}
-	return entries;
+	var minRow = rows[0];
+	var maxRow = rows[0];
+	var avgSum = 0;
+	var totalReadings = 0;
+
+	for (var i = 0; i < rows.length; i++) {
+		if (rows[i].min < minRow.min) minRow = rows[i];
+		if (rows[i].max > maxRow.max) maxRow = rows[i];
+		avgSum += rows[i].avg;
+		totalReadings += rows[i].count;
+	}
+
+	var meanAvg = (avgSum / rows.length).toFixed(1);
+	$('#stat-range').text(formatDisplayDate(rows[0].date) + ' – ' + formatDisplayDate(rows[rows.length - 1].date));
+	$('#stat-count').text(rows.length + ' / ' + totalReadings.toLocaleString('de-DE'));
+	$('#stat-min').html(minRow.min.toFixed(1) + ' °C <span class="stat-sub">' + formatDisplayDate(minRow.date) + '</span>');
+	$('#stat-avg').text(meanAvg + ' °C');
+	$('#stat-max').html(maxRow.max.toFixed(1) + ' °C <span class="stat-sub">' + formatDisplayDate(maxRow.date) + '</span>');
 }
 
-function fetchLog(dateStr) {
-	return $.ajax({ url: 'data/' + dateStr + '.log', dataType: 'text' })
-		.then(function(text) { return text; }, function() { return ''; });
-}
+function drawOverviewChart(rows) {
+	if (!rows || rows.length === 0) {
+		return;
+	}
 
-function drawChart() {
-	// Daten aus der data.js einfügen
-	document.getElementById('tempea').textContent = temperatur.slice(0, 14);
-	document.getElementById('tempeb').textContent = temperatur.slice(15);
-	document.getElementById('uptime').textContent = uptime_now;
-	document.getElementById('wlan').textContent = wlan;
+	var data = new google.visualization.DataTable();
+	data.addColumn('date', 'Datum');
+	data.addColumn('number', 'Max (°C)');
+	data.addColumn('number', 'Mittel (°C)');
+	data.addColumn('number', 'Min (°C)');
 
-	var heuteDate = new Date();
-	var gesternDate = new Date(heuteDate.getTime());
-	gesternDate.setDate(gesternDate.getDate() - 1);
-
-	var heuteStr = formatDate(heuteDate);
-	var gesternStr = formatDate(gesternDate);
-
-	$.when(fetchLog(heuteStr), fetchLog(gesternStr)).done(function(hText, gText) {
-		$('#heute').text(hText || 'Keine Daten für ' + heuteStr);
-		$('#gestern').text(gText || 'Keine Daten für ' + gesternStr);
-
-		var hEntries = hText ? parseLog(hText) : [];
-		var gEntries = gText ? parseLog(gText) : [];
-		var rowCount = Math.max(hEntries.length, gEntries.length);
-
-		if (rowCount === 0) {
-			return;
-		}
-
-		var data = new google.visualization.DataTable();
-		data.addColumn('string', 'Uhrzeit');
-		data.addColumn('number', 'heute');
-		data.addColumn('number', 'gestern');
-		data.addRows(rowCount);
-
-		for (var i = 0; i < rowCount; i++) {
-			var timeLabel = (gEntries[i] && gEntries[i].time) || (hEntries[i] && hEntries[i].time) || '';
-			data.setValue(i, 0, timeLabel);
-			if (hEntries[i]) {
-				data.setValue(i, 1, hEntries[i].temp);
-			}
-			if (gEntries[i]) {
-				data.setValue(i, 2, gEntries[i].temp);
-			}
-		}
-
-		var options = {
-			title: 'Temperaturverlauf in Hofkoh',
-			hAxis: { title: 'Uhrzeit', titleTextStyle: { color: '#333' } },
-			vAxis: { title: 'Temperature in Celsius' }
-		};
-
-		var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
-		chart.draw(data, options);
+	var chartRows = rows.map(function(r) {
+		return [parseDateStr(r.date), r.max, r.avg, r.min];
 	});
+	data.addRows(chartRows);
+
+	var options = {
+		chartArea: { left: 56, right: 24, top: 24, bottom: 48 },
+		colors: ['#d33', '#2a7f2a', '#12c'],
+		lineWidth: 1.5,
+		legend: { position: 'top', alignment: 'end' },
+		hAxis: { format: 'MMM yyyy', gridlines: { color: '#eee' } },
+		vAxis: { title: 'Temperatur (°C)', gridlines: { color: '#eee' } },
+		focusTarget: 'category'
+	};
+
+	var chart = new google.visualization.LineChart(document.getElementById('overview_chart'));
+	google.visualization.events.addListener(chart, 'select', function() {
+		var selection = chart.getSelection();
+		if (selection.length > 0 && selection[0].row != null) {
+			var picked = rows[selection[0].row];
+			if (picked) {
+				window.location.href = 'history.html?date=' + picked.date;
+			}
+		}
+	});
+	chart.draw(data, options);
 }

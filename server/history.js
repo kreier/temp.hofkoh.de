@@ -1,5 +1,9 @@
 google.charts.load('current', {'packages':['corechart']});
-google.charts.setOnLoadCallback(drawHistoryChart);
+google.charts.setOnLoadCallback(initHistory);
+
+var DEFAULT_DATE = '20160728';
+var MIN_DATE = '2014-12-12';
+var MAX_DATE = '2016-07-28';
 
 function formatDate(date) {
 	var year = String(date.getFullYear());
@@ -8,8 +12,22 @@ function formatDate(date) {
 	return year + month + day;
 }
 
+function formatInputDate(date) {
+	var year = String(date.getFullYear());
+	var month = String(date.getMonth() + 1).padStart(2, '0');
+	var day = String(date.getDate()).padStart(2, '0');
+	return year + '-' + month + '-' + day;
+}
+
 function formatDisplayDate(date) {
 	return date.getDate() + '. ' + (date.getMonth() + 1) + '. ' + date.getFullYear();
+}
+
+function parseParamDate(str) {
+	var y = parseInt(str.slice(0, 4), 10);
+	var m = parseInt(str.slice(4, 6), 10) - 1;
+	var d = parseInt(str.slice(6, 8), 10);
+	return new Date(y, m, d);
 }
 
 function parseLog(text) {
@@ -36,13 +54,63 @@ function getSelectedDate() {
 	var params = new URLSearchParams(window.location.search);
 	var param = params.get('date');
 	if (param && /^\d{8}$/.test(param)) {
-		var y = parseInt(param.slice(0, 4), 10);
-		var m = parseInt(param.slice(4, 6), 10) - 1;
-		var d = parseInt(param.slice(6, 8), 10);
-		return new Date(y, m, d);
+		return parseParamDate(param);
 	}
-	// Default to a date present in server/data/
-	return new Date(2015, 0, 1);
+	return parseParamDate(DEFAULT_DATE);
+}
+
+function initHistory() {
+	$('#date-picker').on('change', function() {
+		var val = $(this).val();
+		if (val && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+			window.location.search = '?date=' + val.replace(/-/g, '');
+		}
+	});
+
+	$('#quick-jumps').on('click', '.filter-btn', function() {
+		var target = String($(this).data('date'));
+		window.location.search = '?date=' + target;
+	});
+
+	// Populate hottest/coldest quick-jump buttons from summary.json
+	$.getJSON('data/summary.json').done(function(rows) {
+		if (!rows || rows.length === 0) return;
+		var coldest = rows[0];
+		var hottest = rows[0];
+		for (var i = 1; i < rows.length; i++) {
+			if (rows[i].min < coldest.min) coldest = rows[i];
+			if (rows[i].max > hottest.max) hottest = rows[i];
+		}
+		$('<button type="button" class="filter-btn"></button>')
+			.attr('data-date', coldest.date)
+			.text('Kältester Tag (' + coldest.min.toFixed(1) + ' °C)')
+			.appendTo('#quick-jumps');
+		$('<button type="button" class="filter-btn"></button>')
+			.attr('data-date', hottest.date)
+			.text('Wärmster Tag (' + hottest.max.toFixed(1) + ' °C)')
+			.appendTo('#quick-jumps');
+	});
+
+	drawHistoryChart();
+}
+
+function renderDayStats(entries) {
+	if (!entries || entries.length === 0) {
+		$('#day-min, #day-avg, #day-max, #day-count').text('–');
+		return;
+	}
+	var minT = entries[0].temp;
+	var maxT = entries[0].temp;
+	var sum = 0;
+	for (var i = 0; i < entries.length; i++) {
+		if (entries[i].temp < minT) minT = entries[i].temp;
+		if (entries[i].temp > maxT) maxT = entries[i].temp;
+		sum += entries[i].temp;
+	}
+	$('#day-min').text(minT.toFixed(2) + ' °C');
+	$('#day-avg').text((sum / entries.length).toFixed(2) + ' °C');
+	$('#day-max').text(maxT.toFixed(2) + ' °C');
+	$('#day-count').text(String(entries.length));
 }
 
 function drawHistoryChart() {
@@ -57,8 +125,18 @@ function drawHistoryChart() {
 	var nextStr = formatDate(nextDate);
 
 	$('#datum').text(formatDisplayDate(currentDate));
+	$('#date-picker').val(formatInputDate(currentDate));
+	$('#label-heute').text(formatDisplayDate(currentDate));
+	$('#label-gestern').text(formatDisplayDate(prevDate));
+
 	$('#prev-day').attr('href', '?date=' + prevStr);
 	$('#next-day').attr('href', '?date=' + nextStr);
+	if (formatInputDate(currentDate) <= MIN_DATE) {
+		$('#prev-day').addClass('disabled').removeAttr('href');
+	}
+	if (formatInputDate(currentDate) >= MAX_DATE) {
+		$('#next-day').addClass('disabled').removeAttr('href');
+	}
 
 	$.when(fetchLog(currentStr), fetchLog(prevStr)).done(function(hText, gText) {
 		$('#heute').text(hText || 'Keine Daten für ' + currentStr);
@@ -66,9 +144,11 @@ function drawHistoryChart() {
 
 		var hEntries = hText ? parseLog(hText) : [];
 		var gEntries = gText ? parseLog(gText) : [];
-		var rowCount = Math.max(hEntries.length, gEntries.length);
+		renderDayStats(hEntries);
 
+		var rowCount = Math.max(hEntries.length, gEntries.length);
 		if (rowCount === 0) {
+			$('#chart_div').text('Keine Messdaten für diesen Tag vorhanden.');
 			return;
 		}
 
@@ -90,9 +170,13 @@ function drawHistoryChart() {
 		}
 
 		var options = {
-			title: 'Temperaturverlauf in Hofkoh',
+			title: 'Temperaturverlauf in Hofkoh – ' + formatDisplayDate(currentDate),
+			chartArea: { left: 56, right: 24, top: 48, bottom: 52 },
+			colors: ['#d33', '#12c'],
+			legend: { position: 'top', alignment: 'end' },
 			hAxis: { title: 'Uhrzeit', titleTextStyle: { color: '#333' } },
-			vAxis: { title: 'Temperature in Celsius' }
+			vAxis: { title: 'Temperatur (°C)' },
+			focusTarget: 'category'
 		};
 
 		var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));

@@ -17,11 +17,13 @@ Detailed description in [software](software).
 
 I created a pdf document that documents all building and programming steps for this project. It can be found in the [documentation](https://github.com/kreier/temp.hofkoh.de/blob/main/documentation/info.pdf) folder.
 
-## Update 2020
+## Live Historic Data Viewer
 
-The history function was finally made to work.
+592 days of archived 10-minute temperature readings (2014-12-12 to 2016-07-28, 83,746 measurements) extracted from `server2013/data.7z` can be browsed in three ways:
 
-... picture and link follow
+- [Historic Overview (2014–2016)](server/index.html) – daily min / avg / max chart with year filters and summary statistics
+- [Day Explorer](server/history.html) – 10-minute comparison chart (selected day vs. previous day), date picker, and expandable raw logs
+- [Classic 2013 UI](server/classic.html) – the original 2013–2016 look restored with updated libraries and archived data
 
 ## New station in Ho Chi Minh City
 
